@@ -1,0 +1,40 @@
+---
+layout: runbook
+title: '#4471 · problems inside the merge'
+owner: Filip Waligorski
+status: accepted
+reviewed: 2026-12-07
+signature: v1.eyJzdWIiOiI1NDUxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY2NTQ4NjksImV4cCI6MTc5Njc0MTI2OX0.YHua5OWsG9pLlm3jewf5CaRQH9Lw94vyYCH31PH_cGA
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+
+  const signature = "v1.eyJzdWIiOiI1NDUxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY2NTQ4NjksImV4cCI6MTc5Njc0MTI2OX0.YHua5OWsG9pLlm3jewf5CaRQH9Lw94vyYCH31PH_cGA";
+</script>
+
+Ticket **#4471** holds **412** reports about dates landing on the wrong day. The desk merged
+them as one known parser bug. The export’s `causes.ts` logic splits them into **two** causes:
+most reports are **`parser`** (month read before day); **`hint`** is a separate bug on
+**booking-v3** forms where the MM/DD hint trains tenants to type dates the form then reads
+wrong.
+
+<Callout>
+File one engineering ticket per cause. Only **`parser`** belongs under #4471; **`hint`** was
+merged into the wrong place.
+</Callout>
+
+## Causes in the merge
+
+<CauseTable ticket={4471} />
+
+## Desk tickets filed
+
+| cause | reports | notes |
+|-------|---------|-------|
+| `parser` | 379 | owns #4471 — shared month-first parser vs day-first EU locales |
+| `hint` | 33 | booking-v3 form channel only — wrong hint, different fix |
+
+<RenderStamp {signature} />
