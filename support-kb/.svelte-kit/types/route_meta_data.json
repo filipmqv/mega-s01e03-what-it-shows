@@ -1,0 +1,20 @@
+{
+	"/": [
+		"src/routes/+layout.ts"
+	],
+	"/kb": [
+		"src/routes/+layout.ts"
+	],
+	"/kb/decisions/0001-dedupe-by-subject": [
+		"src/routes/+layout.ts"
+	],
+	"/kb/incidents/4471-reassessment": [
+		"src/routes/+layout.ts"
+	],
+	"/kb/incidents/4471": [
+		"src/routes/+layout.ts"
+	],
+	"/kb/triage/dedupe": [
+		"src/routes/+layout.ts"
+	]
+}

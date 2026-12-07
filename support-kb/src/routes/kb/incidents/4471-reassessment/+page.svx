@@ -1,0 +1,61 @@
+---
+layout: runbook
+title: '#4471 reassessed · two causes hidden by one subject'
+owner: Filip Waligorski
+status: closed
+reviewed: '2026-12-07'
+signature: v1.eyJzdWIiOiI1NDUxIiwiYXVkIjoiY2hhbGxlbmdlOndoYXQtaXQtc2hvd3MiLCJpYXQiOjE3OTY2NTQ4NjksImV4cCI6MTc5Njc0MTI2OX0.YHua5OWsG9pLlm3jewf5CaRQH9Lw94vyYCH31PH_cGA
+---
+
+<script>
+  import CauseTable from '#lib/kb/CauseTable.svelte';
+  import QueueTimeline from '#lib/kb/QueueTimeline.svelte';
+  import DedupeExplorer from '#lib/kb/DedupeExplorer.svelte';
+  import Reassessment from '#lib/kb/Reassessment.svelte';
+  import RenderStamp from '#lib/kb/RenderStamp.svelte';
+  import Callout from '#lib/kb/Callout.svelte';
+</script>
+
+The desk merged **412** reports into **#4471** and marked it known as one parser bug. The export’s
+`causes.ts` logic splits the same merge into **`parser`** (379 reports) and **`hint`** (33 reports on
+booking-v3 forms). Those are two problems and two engineering tickets.
+
+## Engineering update · 5 October
+
+The [course challenge page](https://hq.mega.dev/challenges/what-it-shows) reports **#4471 closed** on
+5 October:
+
+- **Parser — FIXED:** `fix(dates): parse dd/mm for eu locales`. GitHub issue #1 is closed as completed.
+- **Hint — WON'T FIX:** booking-v3 form retired. GitHub issue #2 is closed as not planned. Retirement is
+  not a hint fix.
+
+## Two problems, two tickets
+
+<CauseTable ticket={4471} />
+
+- **Parser:** shared parser reads month before day for day-first tenants (app, email, booking-v2 forms).
+- **Hint:** booking-v3 prints `MM/DD/YYYY` but reads input in the tenant’s day-first order (form channel
+  only).
+
+Filed in this repository:
+[parser issue #1](https://github.com/filipmqv/mega-s01e03-what-it-shows/issues/1) (**379** reports) and
+[hint issue #2](https://github.com/filipmqv/mega-s01e03-what-it-shows/issues/2) (**33** reports).
+
+## Count reports, not export rows
+
+<Reassessment />
+
+## The queue kept arriving
+
+<QueueTimeline ticket={4471} />
+
+## Dedupe rule vs cause
+
+<DedupeExplorer />
+
+<Callout>
+Decision 0001 merged on subject alone. These reports share subjects but not causes. Merge on path,
+tenant configuration, and verified cause — not subject text alone.
+</Callout>
+
+<RenderStamp {signature} />

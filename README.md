@@ -2,4 +2,13 @@
 
 Public deliverable for [MEGA.dev challenge what-it-shows](https://hq.mega.dev/challenges/what-it-shows).
 
-The `support-kb/` tree is the desk kb export plus a signed page that splits ticket #4471 into its real causes. GitHub Issues in this repo are the desk tickets.
+- Signed kb page: `support-kb/src/routes/kb/incidents/4471-reassessment/+page.svx`
+- Desk snapshot (frozen render): `rendered/4471-reassessment.html`
+- GitHub issues: parser **379** reports (#1, completed), hint **33** reports (#2, not planned)
+
+## Rebuild
+
+```sh
+cd support-kb && npm install && npm run build
+cd .. && cp -R support-kb/build/. rendered/ && node scripts/snapshot.mjs
+```
